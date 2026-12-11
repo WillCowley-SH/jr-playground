@@ -11,6 +11,10 @@ exercises for each session, in one place.
 | 02  | [Plan, Gate, Build](sessions/02-plan-gate-build/) | Working with AI: plan first, human review gate | Any (browser AI) | 45 min |
 | 03  | [Commit to Production](sessions/03-commit-to-production/) | GitHub Actions: workflows, triggers, gates, secrets | TypeScript, Go, GitHub Actions | 45 min |
 
+## Playground tasks
+
+Self-paced tasks to work through between sessions: see [`ROADMAP.md`](ROADMAP.md).
+
 ## How this repo works
 
 - Each session lives in `sessions/NN-short-name/` with its own `README.md`.

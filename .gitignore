@@ -13,9 +13,19 @@ dist/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 *.swp
 
 # sessions ignore
 sessions/01-five-whys/FACILITATOR-GUIDE-five-whys.md
 sessions/03-commit-to-production/FACILITATOR-GUIDE-commit-to-production.md
+
+# git-crypt keys for answers/. Never commit these.
+keys/
+
+# Claude voice mode (per person)
+.claude/voice-mode
+.claude/voice-host-dir
+.claude/settings.local.json
+__pycache__/

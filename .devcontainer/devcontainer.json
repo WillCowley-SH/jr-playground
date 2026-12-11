@@ -1,0 +1,31 @@
+{
+  "name": "jr-playground",
+  // Same base image as Soteria, so Go and the tools match what we use day to day.
+  "image": "ghcr.io/dentistplan/neo-devcontainer:latest",
+  // Node for the TypeScript exercises in sessions/.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "containerEnv": {
+    // The shared image exports GOROOT=/usr/local/go. Leave it empty so Go picks
+    // the toolchain from each go.mod, as Soteria does.
+    "GOROOT": "",
+    "GOTOOLCHAIN": "auto"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  // Go module cache in a named volume, as Soteria does, so it survives rebuilds.
+  "mounts": [
+    "source=jr-playground-gomod,target=/go/pkg,type=volume"
+  ],
+  "postCreateCommand": "bash ./scripts/postCreate.sh",
+  "remoteUser": "vscode"
+}

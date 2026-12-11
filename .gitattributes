@@ -1,0 +1,4 @@
+# Each task's answers are encrypted with their own git-crypt key, so a key
+# only unlocks one task. scripts/new-task-key.sh adds a line here per task.
+.gitattributes !filter !diff
+answers/01-writing-tests/** filter=git-crypt-01-writing-tests diff=git-crypt-01-writing-tests
