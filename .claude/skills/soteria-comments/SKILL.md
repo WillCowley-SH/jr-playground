@@ -35,10 +35,10 @@ Simple functions and unexported helpers just get the summary sentence.
 - A comment should explain a decision that the code cannot show: a business rule, a CoverGo, Orpheus or Kafka quirk (such as `// Kafka returns -1 when no offset has been committed for this consumer group.`), a workaround, or why a simpler approach was not taken.
 - A comment should use the same domain terms as the code it describes (`consumer group`, not `group`), so a reader doesn't have to work out they mean the same thing.
 - A business rule in a comment should name where it comes from (a Jira key, a Confluence page or a person), so it can be checked later.
-- An interface's doc comment should link to the real implementation of each method, one line per method, because clicking a method on an interface doesn't take the reader to the code that runs. Use Go doc links (square brackets), which the editor can Ctrl-click:
+- An interface's doc comment should link to the implementation of each method, one line per method, because clicking a method on an interface doesn't take the reader to the code that runs. Put them under an `Implemented by:` heading, using Go doc links (square brackets) so the editor turns them into links:
 
 ```go
-// Real implementations (Ctrl-click to open):
+// Implemented by:
 //   - CreatePolicy:     [insurancepolicy.Client.CreatePolicy]
 //   - SyncPolicy:       [insurancepolicy.Client.SyncPolicy]
 ```

@@ -9,9 +9,9 @@ These are Soteria's house rules for tests. They apply to new and changed tests; 
 
 ## Structure
 
-- A test that checks several inputs for one behaviour should be table-driven, with each case run in its own `t.Run`.
+- Prefer the simplest shape that fits: a plain test for one case, written-out `t.Run` subtests for a few related cases, and a table only for many cases that differ just in their input and expected result. Each case runs in its own test or `t.Run`. Above all, a table must be easy to read and follow: no setup functions in rows, and treat an `if` in the loop as a smell to use carefully, not a ban.
 - Each case should have a `name` that reads as the behaviour it checks, such as `"returns not found when the claim does not exist"`.
-- A test function should be named `Test<Function>` or `Test<Type>_<Method>`.
+- Prefer naming a test so it reads as a sentence: `Test<Function>_Should<Result>_When<Scenario>`, such as `TestIsCovered_ShouldReturnFalse_WhenPolicyIsEmpty`, or `Test<Type>_<Method>_Should<Result>_When<Scenario>` for a method. A table or a group of subtests can use plain `Test<Function>`, with each case named inside it.
 - New tests should use plain `testing` with testify rather than `suite.Suite`.
 - A test should live in the `_test.go` file that matches the file it covers (`offsets.go` → `offsets_test.go`). Helpers shared across files stay in the package's main test file.
 - Every test, and every `t.Run` body, marks its steps with `// Arrange`, `// Act` and `// Assert` comments, so a reader can see at a glance what is set up, what is being tested and what is checked. A test with nothing to set up leaves out `// Arrange`; when the act and the check are one line, use `// Act and assert`. In a table-driven test, the table is the arrange step, so `// Arrange` goes above it and `// Act` and `// Assert` go inside the `t.Run`:
@@ -41,7 +41,7 @@ func TestCheckRange(t *testing.T) {
 
 ## Keep tests small and readable
 
-- Setup that is repeated in more than two tests should move to a helper or builder (for example `newTestClaim(t, opts...)`), and the helper should call `t.Helper()`.
+- Setup that is repeated in more than two tests should move to a helper or builder named `setup<Thing>` (for example `setupClaim(t, changes...)`), and the helper should call `t.Helper()`.
 - A test should check one behaviour. A test that needs several unrelated asserts should be split.
 - Tests should avoid `time.Sleep`; use a fake clock, a channel or `require.Eventually`.
 

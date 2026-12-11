@@ -2,3 +2,10 @@
 # only unlocks one task. scripts/new-task-key.sh adds a line here per task.
 .gitattributes !filter !diff
 answers/01-writing-tests/** filter=git-crypt-01-writing-tests diff=git-crypt-01-writing-tests
+answers/02-writing-go-our-way/** filter=git-crypt-02-writing-go-our-way diff=git-crypt-02-writing-go-our-way
+answers/03-methods-and-comments/** filter=git-crypt-03-methods-and-comments diff=git-crypt-03-methods-and-comments
+answers/04-pointers-and-values/** filter=git-crypt-04-pointers-and-values diff=git-crypt-04-pointers-and-values
+answers/05-errors/** filter=git-crypt-05-errors diff=git-crypt-05-errors
+answers/06-code-that-reads-as-a-story/** filter=git-crypt-06-code-that-reads-as-a-story diff=git-crypt-06-code-that-reads-as-a-story
+answers/07-dependency-injection/** filter=git-crypt-07-dependency-injection diff=git-crypt-07-dependency-injection
+answers/08-reviewing-code/** filter=git-crypt-08-reviewing-code diff=git-crypt-08-reviewing-code

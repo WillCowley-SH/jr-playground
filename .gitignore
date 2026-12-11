@@ -15,6 +15,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/tasks.json
+!.vscode/settings.json
 *.swp
 
 # sessions ignore

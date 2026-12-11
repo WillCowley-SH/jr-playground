@@ -40,6 +40,7 @@ These are guides, not limits. Use them to spot code that is hard to follow, not 
 
 ## Naming
 
+- No one-letter names, for variables, parameters or receivers: `policy`, not `p`; `claim`, not `c`; `testCase`, not `tt`. A short name saves the writer a few keystrokes once and costs every reader a moment every time. The only exception is `t *testing.T`.
 - A name should say what the code actually does. A normal run that carries on from the saved offset is `processSinceLastRun`, not `replayAll`.
 - The same word shouldn't mean several things. If "process" names the read loop, the per-message handler and the injected callback, rename until each has its own word (`reprocess` for the callback).
 - Spell out domain terms as the domain uses them: `ConsumerGroup`, not `Group`; `deadLetter`, not `eventBody`.

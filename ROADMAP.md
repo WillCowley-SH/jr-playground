@@ -29,25 +29,36 @@ Each task is marked with a level. Start wherever feels right. There's no ranking
 
 | Level | Means |
 | --- | --- |
-| 🟢 **Foundation** | New to the language or the idea. Step-by-step, with lots of explanation |
-| 🟡 **Core** | You've done the basics. Less hand-holding, more decisions to make yourself |
-| 🔴 **Stretch** | Open-ended. You design it, then defend your choices in review |
+| 🟢 **Easy** | New to the language or the idea. Step-by-step, with lots of explanation |
+| 🟡 **Medium** | You've done the basics. Less hand-holding, more decisions to make yourself |
+| 🔴 **Advanced** | Open-ended. You design it, then defend your choices in review |
 
 ## Tasks
 
-| # | Task | Level | Status |
+Grouped by level. Within a level, do them in any order.
+
+### 🟢 Easy
+
+| # | Task | You'll learn to… | Status |
 | --- | --- | --- | --- |
-| 01 | [Writing tests our way](tasks/01-writing-tests/) | 🟢 | Ready |
+| 01 | [Writing tests our way](tasks/01-writing-tests/) | Write readable tests: naming, Arrange/Act/Assert, subtests, tables, setup helpers, errors | Ready |
+| 02 | [Writing Go our way](tasks/02-writing-go-our-way/) | Name things clearly, avoid magic strings and numbers, use early returns and named booleans | Ready |
+| 03 | [Methods and comments](tasks/03-methods-and-comments/) | Choose public or private, and write a method's doc comment so it says why | Ready |
+| 04 | [Pointers and values](tasks/04-pointers-and-values/) | Decide when to pass a pointer and when to copy a value, and why | Ready |
+| 05 | [Errors](tasks/05-errors/) | Add context, check errors by what they are, handle each one once, never swallow one | Ready |
+| 08 | [Reviewing code](tasks/08-reviewing-code/) | Review a PR in the right order, and spot code split into functions or abstractions it doesn't need | Ready |
 
-## Topic ideas
+### 🟡 Medium
 
-Not an order. These get picked up as they're needed.
+| # | Task | You'll learn to… | Status |
+| --- | --- | --- | --- |
+| 06 | [Code that reads as a story](tasks/06-code-that-reads-as-a-story/) | Refactor tangled code so the main flow reads top to bottom, with tests as a safety net | Ready |
+| 07 | [Dependency injection](tasks/07-dependency-injection/) | Build a type once with what it needs, and swap the outside world for a fake in tests | Ready |
 
-- **Idiomatic Go**: good and bad Go side by side, and why one is better
-- **Dependency injection**: pass dependencies in, swap a real provider for a fake
-- **Build an API from scratch**: handlers, validation, errors and tests
-- **Ship it with a workflow**: test, build and deploy with GitHub Actions
-- **Debug a broken workflow**: read the logs, find why it's red (or green but wrong)
+### 🔴 Advanced
+
+Later: build an API from scratch, ship it with a workflow, debug a broken workflow, debug with
+breakpoints.
 
 ### Running through every task: read before you trust
 
@@ -77,7 +88,7 @@ The dev container already has git-crypt. Outside it, install it first with `brew
 
 | To… | Run |
 | --- | --- |
-| Make the key for a new task | `scripts/new-task-key.sh NN-task-name` (or VS Code: **Tasks: Run Task → New task key**) |
+| Make the key for a new task | `scripts/new-task-key.sh NN-task-name` (or VS Code: **Tasks: Run Task → New task key**, which lets you pick several, a range like `2-8`, or `all`) |
 | Check nothing in `answers/` is unencrypted, before you push | `scripts/check-answers.sh` |
 
 Keys are exported to `keys/`, which is git-ignored. Share a key through a password manager rather

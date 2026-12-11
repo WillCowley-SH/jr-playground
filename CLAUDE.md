@@ -13,25 +13,29 @@ Claude Code on the web (`CLAUDE_CODE_REMOTE=true`).
 
 The user may talk about the people they manage while planning tasks. None of that goes in the
 repo: no names, no opinions about anyone's ability, no "this task is for X". Tasks are tagged by
-level (Foundation, Core, Stretch), never by person.
+level (Easy, Medium, Advanced), never by person.
 
 ## Making a new task
 
 1. Folder: `tasks/NN-short-name/`, next free number.
-2. Contents, kept small (don't over-engineer):
-   - `README.md`: level, time, whether AI is allowed, how to start, the rules with a short
-     **why** under each, the task in parts, optional stretch, further reading.
-   - Code: a small, made-up BrightCare service with its own `go.mod` (Go 1.22, testify for
-     tests). Include a worked example the junior copies the shape from, and usually one
-     planted bug their work should uncover.
-   - `CHECKLIST.md`: what "done" looks like.
-   - `REVIEW.md`: AI-written code with problems to find, reviewed without AI.
+2. Split the task into parts, one folder each (`part-1-short-name/` …), done in order. One Go
+   module for the whole task (Go 1.22, testify). Each part has:
+   - a small piece of made-up BrightCare code
+   - a ✅ good example that runs
+   - `README.md`: the code in a line or two, the good example, a ❌ bad example as a code block
+     (never as a file that compiles), **why** the good one is better, and a short "Your turn"
+     exercise
+   The last part puts it together with no worked example, usually with one planted bug, plus a
+   `REVIEW.md` (AI-written code to review without AI) and a `CHECKLIST.md`.
+   The task's own `README.md` has level, time, whether AI is allowed, and a table of the parts.
+   Keep it small; don't over-engineer.
 3. Add a row to the Tasks table in `ROADMAP.md`.
 4. Answers (see below).
 5. Run `scripts/go-all.sh vet` and `scripts/go-all.sh test`. The only test failure should be the
    planted bug, and only once tests for it exist.
 
-`tasks/01-writing-tests/` is the reference for shape and tone.
+`tasks/01-writing-tests/` is the reference for shape and tone. Answers to every part's
+exercise go in that task's encrypted `answers/` folder.
 
 ## Answers are encrypted, one key per task
 
@@ -49,6 +53,16 @@ All Go here follows Soteria's house rules, copied into this repo's skills: `sote
 `soteria-comments` and `soteria-simplicity`. Load the relevant ones before writing or reviewing
 Go. Tasks teach these rules, so the code in a task must follow them exactly (except code that is
 deliberately bad for a review exercise).
+
+One-letter names are not allowed anywhere, in code or tests: `policy`, not `p`; `testCase`, not
+`tt`. The only exception is `t *testing.T`.
+
+Comments say **why**, not what: the business reason something is there. Only explain what the
+code does when it's genuinely complicated. Doc comments still start with the name (the linter
+needs it), but keep that part short and spend the words on why.
+
+No functions that only wrap one call or one line. A well-named variable at the point of use beats a
+tiny helper the reader has to jump to. Extract a function only when it has a real job of its own.
 
 ## Writing style
 
